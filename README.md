@@ -1,6 +1,6 @@
 # rollout_environment
 
-当前环境包为 **0.4.1**，目标训练框架为本机 **Slime 0.4.0**。使用新发布的交互数据时请看 [Slime 0.4.0 接入与复核](docs/SLIME_040_HANDOFF.md)。
+当前环境包为 **0.4.2**，目标训练框架为本机 **Slime 0.4.0**。使用新发布的交互数据时请看 [Slime 0.4.0 接入与复核](docs/SLIME_040_HANDOFF.md)。
 
 为 slime 提供 BFCL V4 普通多轮、Agentic memory/search、统一 τ-bench v2 四领域文本任务的交互环境，并支持与 Slime 默认单轮生成混合训练。旧 `tau3_banking`（v1.0.1）已弃用，仅保留历史兼容。BFCL / τ 的每个交互 rollout 使用独立的 bwrap 常驻 Python 进程，工具状态跨步骤保留；模型调用在受信任的 Runner 端执行。BFCL / τ 评分仍从 `rlvr_verifier.RLVRVerifier.verify` 分发。新增 `harbor` 入口复用 OpenEnv Harbor 服务，由 Harbor 管理 coding agent、沙盒和 verifier。
 

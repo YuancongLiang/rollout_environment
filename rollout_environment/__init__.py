@@ -2,5 +2,5 @@
 from .config import RuntimeConfig, Limits
 from .errors import EnvironmentError
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 __all__ = ["RuntimeConfig", "Limits", "EnvironmentError"]

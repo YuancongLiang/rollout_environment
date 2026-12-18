@@ -151,3 +151,9 @@ CPU 测试覆盖自定义生成回调、SGLang token/版本保留、真实 Slime
 ## Harbor 完整任务分支
 
 `harbor` 的 coding agent 循环由 OpenEnv / Harbor 服务驱动，因此不调用逐轮 `GenerationBackend`。其模型 endpoint 单独放在 `harbor.llm_url`；Megatron student 需要提供 OpenEnv 可捕获的 HTTP 推理协议，不能直接填入 token 回调工厂。返回的 Slime 片段仍经过同一个 `prepare_supervision` hook，可使用 sampled 外部 teacher 或 Megatron teacher。当前 OpenEnv 返回协议不含实际 weight_version；Harbor 的 full_vocab_reverse_kl 通过 `train_mopd.py` 的同步批次绑定接入：`prefetch_rollouts=false`、`sync_policy_binding=true`，配合 Harbor `policy_binding=slime_sync`。版本由 learner 发布记录及所有受管理推理实例的实际状态共同确认，任务行或部署不能手填版本；其他 Harbor 全词表路径仍拒绝。详见 [Harbor 接入](HARBOR.md)。
+
+## 0.4.2 与全词表 MOPD 的监督行选择
+
+从环境包 0.4.2 起，Slime 教师目标中的 `rows` 必须与输入样本的监督掩码一致。校验摘要使用原始 token、响应长度和规范区间。未提供区间的旧目标继续按四参数摘要校验。空区间列表表示跳过全屏蔽样本，仍保留原始任务分数。
+
+部署时先在生成节点和 learner 安装同一版本的环境包，再启用 Slime 的 `opd.row_selection: auto`。仍使用 0.4.1 环境时应将该项设为 `'off'`。安装包只包含环境 Python 模块和资源锁文件，外部沙箱、vendor 资源和验证器仍按部署文档配置。

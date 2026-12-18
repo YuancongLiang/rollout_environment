@@ -120,8 +120,19 @@ class SlimeSupervisor:
             await reward_func(self.args, proxy)
             from slime.opd.protocol import request_id
             target = proxy.opd_target
-            if not target or target.get("request_id") != request_id(
-                    target["teacher_id"], target["version"], proxy.tokens, proxy.response_length):
+            if not target:
+                raise ValueError("hidden_target_token_mismatch")
+            identity = target["teacher_id"], target["version"], list(request.tokens), request.response_length
+            if "rows" in target:
+                from slime.opd.protocol import encode_rows
+                expected_rows = encode_rows(bytes(request.loss_mask))
+                if target["rows"] != expected_rows:
+                    raise ValueError("hidden_target_rows_mismatch")
+                expected_id = request_id(*identity, expected_rows)
+            else:
+                # Retain compatibility with the four-argument legacy digest.
+                expected_id = request_id(*identity)
+            if target.get("request_id") != expected_id:
                 raise ValueError("hidden_target_token_mismatch")
             return DistillationTarget("hidden", opd_target=target, metadata=proxy.metadata)
         if getattr(self.args, "opd_domain_config", None):

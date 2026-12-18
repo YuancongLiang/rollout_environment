@@ -102,6 +102,10 @@ def test_bound_harbor_to_real_teacher_hook_and_learner_guard(tmp_path, monkeypat
             return web.json_response({"request_id": body["request_id"]})
 
         app = web.Application()
+        async def info(req):
+            return web.json_response({"features": ["row_selection"]})
+
+        app.router.add_get("/info", info)
         app.router.add_post("/submit", submit)
         runner = web.AppRunner(app)
         await runner.setup()
@@ -125,6 +129,7 @@ def test_bound_harbor_to_real_teacher_hook_and_learner_guard(tmp_path, monkeypat
             )
             assert [c.loss_mask for c in children] == [[1, 0], [1, 1]]
             assert all(c.reward == 0 for c in children)
+            assert [body["rows"] for body in teacher_calls] == [[[0, 1]], [[0, 2]]]
             assert len(teacher_calls) == 2 and "DO NOT" not in json.dumps(teacher_calls)
             record = json.loads(Path(s.metadata["rollout_record"]).read_text())
             assert record["student_policy"]["version"] == "7"

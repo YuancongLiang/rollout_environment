@@ -23,6 +23,13 @@ def teacher():
     control = {"bad_token": False, "fail": False, "deferred": False}
 
     class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            assert self.path == "/info"
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"features":["row_selection"]}')
+
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             calls.append((self.path, body))
@@ -176,6 +183,7 @@ def test_full_vocab_megatron_hidden_targets_keep_reward_and_versions(args, teach
     asyncio.run(prepare_supervision(args, s))
     assert s.reward == 1.0 and s.weight_versions == ["v3"]
     assert s.opd_target["teacher_id"] == "code_teacher"
+    assert s.opd_target["rows"] == [[0, 1]]
     assert s.opd_target["request_id"] == teacher[1][0][1]["request_id"]
     assert s.teacher_log_probs is None and s.metadata["opd_metrics"]["teacher_deferred"] == int(deferred)
     assert "PRIVATE_SENTINEL" not in json.dumps(teacher[1])
@@ -323,3 +331,45 @@ def test_single_teacher_rm_rejected_before_generation(args):
     args.custom_rm_path = "slime.rollout.on_policy_distillation.reward_func"
     with pytest.raises(ValueError, match="sampled_task_reward"):
         validate_slime_supervision(args)
+
+
+@pytest.mark.parametrize("mode", ["off", "auto", "required"])
+@pytest.mark.parametrize("mask", [[0, 0], [0, 1], [1, 1]])
+def test_full_vocab_row_selection_identity(args, teacher, mode, mask):
+    from slime.opd.protocol import encode_rows, request_id
+
+    full_vocab(args, teacher[0])
+    args.opd_resolved["row_selection"] = mode
+    s = sample()
+    s.loss_mask = mask
+    asyncio.run(prepare_supervision(args, s))
+    target = s.opd_target
+    rows = None if mode == "off" else encode_rows(bytes(mask))
+    assert target.get("rows") == rows
+    assert target["request_id"] == request_id("code_teacher", "teacher-v2", s.tokens, 2, rows)
+    assert len(teacher[1]) == int(rows != [])
+    assert s.reward == 1.0
+
+
+@pytest.mark.parametrize("tamper", ["rows", "request_id"])
+def test_full_vocab_rejects_changed_target(args, teacher, monkeypatch, tamper):
+    from slime.opd import rollout
+    from slime.opd.protocol import request_id
+
+    full_vocab(args, teacher[0])
+    original = rollout.reward_func
+
+    async def altered(args, proxy):
+        await original(args, proxy)
+        target = proxy.opd_target
+        if tamper == "rows":
+            target["rows"] = [[1, 2]]
+            target["request_id"] = request_id(
+                target["teacher_id"], target["version"], proxy.tokens, proxy.response_length, target["rows"]
+            )
+        else:
+            target["request_id"] = "x" * 64
+
+    monkeypatch.setattr(rollout, "reward_func", altered)
+    with pytest.raises(ValueError, match="hidden_target_(token|rows)_mismatch"):
+        asyncio.run(prepare_supervision(args, sample()))
