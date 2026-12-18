@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_commit",
+    "task_hash",
+    "retrieval_config",
+    "simulation",
+    "initial_db_hash",
+    "final_db_hash",
+    "final_state",
+    "shell_verified",
+    "external_termination",
+    "model_calls",
+    "attestation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tau3_banking_trajectory_v1"
+    },
+    "source_commit": {
+      "const": "fc0055dc4e0a316c3f83133267fbd6faaa770992"
+    },
+    "task_hash": {
+      "type": "string"
+    },
+    "retrieval_config": {
+      "enum": [
+        "bm25",
+        "bm25_grep",
+        "grep_only",
+        "terminal_use"
+      ]
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "id",
+        "task_id",
+        "messages",
+        "termination_reason"
+      ]
+    },
+    "initial_db_hash": {
+      "type": "string"
+    },
+    "final_db_hash": {
+      "type": "string"
+    },
+    "final_state": {
+      "type": "object"
+    },
+    "shell_verified": {
+      "type": "boolean"
+    },
+    "external_termination": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_calls": {
+      "type": "array"
+    },
+    "attestation": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

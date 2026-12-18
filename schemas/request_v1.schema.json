@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "request_id",
+    "action",
+    "payload"
+  ],
+  "properties": {
+    "type": {
+      "const": "request"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "action": {
+      "enum": [
+        "ping",
+        "initialize",
+        "init",
+        "adapt",
+        "step",
+        "finalize",
+        "single",
+        "score",
+        "snapshot",
+        "answer"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

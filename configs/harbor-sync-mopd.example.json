@@ -1,0 +1,21 @@
+{
+  "harbor": {
+    "base_url": "http://127.0.0.1:18080",
+    "llm_url": "managed",
+    "model": "",
+    "provider": "openai",
+    "datasets": [
+      "terminal-bench@2.0"
+    ],
+    "harness": "opencode",
+    "sandbox": "docker",
+    "reward_key": "",
+    "max_output_tokens": 8192,
+    "agent_step_limit": 100,
+    "agent_timeout_sec": 600,
+    "timeout_seconds": 1800,
+    "cleanup_timeout_seconds": 15,
+    "artifact_root": "/mnt/nfs_shared/datasets/scaffold/harbor_sync_mopd_20261125/episodes",
+    "policy_binding": "slime_sync"
+  }
+}

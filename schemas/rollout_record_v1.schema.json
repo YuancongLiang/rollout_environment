@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sample_id",
+    "task_hash",
+    "episode_id",
+    "adapter_version",
+    "source_commit",
+    "schema",
+    "backend",
+    "adapter",
+    "attempt",
+    "capabilities",
+    "model_calls",
+    "segments",
+    "events",
+    "terminated",
+    "truncated",
+    "status",
+    "error",
+    "trajectory",
+    "score",
+    "trainable"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string"
+    },
+    "task_hash": {
+      "type": "string"
+    },
+    "episode_id": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "type": "string"
+    },
+    "source_commit": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "rollout_record_v1"
+    },
+    "backend": {
+      "const": "bwrap"
+    },
+    "adapter": {
+      "enum": [
+        "bfcl_v4",
+        "tau3_banking",
+        "bfcl_v4_agentic",
+        "tau_bench"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "capabilities": {
+      "type": "object"
+    },
+    "model_calls": {
+      "type": "array"
+    },
+    "segments": {
+      "type": "array"
+    },
+    "events": {
+      "type": "array"
+    },
+    "terminated": {
+      "type": "boolean"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "running",
+        "completed",
+        "truncated",
+        "error",
+        "cancelled"
+      ]
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "trajectory": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "score": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "trainable": {
+      "type": "boolean"
+    },
+    "runtime": {
+      "type": "object"
+    },
+    "elapsed_seconds": {
+      "type": "number"
+    },
+    "artifact": {
+      "type": "string"
+    },
+    "external_calls": {
+      "type": "array"
+    }
+  }
+}

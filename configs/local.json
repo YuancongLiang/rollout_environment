@@ -1,0 +1,180 @@
+{
+  "run_version": "acceptance-20261102",
+  "tool_parser": "qwen25",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "bfcl_v4": {
+    "runtime": {
+      "backend": "bwrap",
+      "python": "/mnt/nfs_shared/miniconda3/envs/data/bin/python",
+      "bwrap": "/usr/bin/bwrap",
+      "verifier_source": "/mnt/nfs_shared/milu/rlvr_verifier/rlvr_verifier",
+      "tau_source": "/mnt/nfs_shared/milu/rollout_environment/vendor/tau2-bench",
+      "node_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/node",
+      "system_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/system",
+      "artifact_root": "/mnt/nfs_shared/datasets/scaffold/rollout_environment_20261102/runs",
+      "limits": {
+        "max_concurrency": 4,
+        "queue_seconds": 30,
+        "startup_seconds": 60,
+        "request_seconds": 30,
+        "model_seconds": 120,
+        "episode_seconds": 900,
+        "memory_mb": 1024,
+        "address_space_mb": 4096,
+        "cpu_seconds": 600,
+        "max_processes": 64,
+        "file_mb": 32,
+        "workspace_mb": 128,
+        "tmpfs_mb": 128,
+        "max_message_bytes": 33554432,
+        "max_output_bytes": 67108864,
+        "max_requests": 4096,
+        "max_agent_steps": 200
+      }
+    },
+    "agent_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    }
+  },
+  "tau3_banking": {
+    "runtime": {
+      "backend": "bwrap",
+      "python": "/run/milu-rollout/project/.venv-banking/bin/python",
+      "bwrap": "/usr/local/libexec/milu-rollout/bwrap",
+      "verifier_source": "/run/milu-rollout/verifier",
+      "tau_source": "/run/milu-rollout/project/vendor/tau2-bench",
+      "node_root": "/run/milu-rollout/project/runtime/node",
+      "system_root": "/run/milu-rollout/project/runtime/system",
+      "artifact_root": "/mnt/nfs_shared/datasets/scaffold/rollout_environment_20261102/runs",
+      "limits": {
+        "max_concurrency": 4,
+        "queue_seconds": 30,
+        "startup_seconds": 60,
+        "request_seconds": 30,
+        "model_seconds": 120,
+        "episode_seconds": 900,
+        "memory_mb": 2048,
+        "address_space_mb": 65536,
+        "cpu_seconds": 600,
+        "max_processes": 64,
+        "file_mb": 32,
+        "workspace_mb": 128,
+        "tmpfs_mb": 128,
+        "max_message_bytes": 33554432,
+        "max_output_bytes": 67108864,
+        "max_requests": 4096,
+        "max_agent_steps": 200
+      },
+      "host_uid": 996,
+      "host_gid": 1001,
+      "worker_source": "/run/milu-rollout/project/rollout_environment"
+    },
+    "agent_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    },
+    "user_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    }
+  },
+  "bfcl_v4_agentic": {
+    "runtime": {
+      "backend": "bwrap",
+      "python": "/mnt/nfs_shared/milu/rollout_environment/.venv-agentic/bin/python",
+      "bwrap": "/usr/bin/bwrap",
+      "verifier_source": "/mnt/nfs_shared/milu/rlvr_verifier/rlvr_verifier",
+      "tau_source": "/mnt/nfs_shared/milu/rollout_environment/vendor/tau2-bench",
+      "node_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/node",
+      "system_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/system",
+      "artifact_root": "/mnt/nfs_shared/datasets/scaffold/bfcl_agentic_environment_20261103/runs",
+      "limits": {
+        "max_concurrency": 4,
+        "queue_seconds": 30,
+        "startup_seconds": 120,
+        "request_seconds": 120,
+        "model_seconds": 120,
+        "episode_seconds": 900,
+        "memory_mb": 3072,
+        "address_space_mb": 65536,
+        "cpu_seconds": 600,
+        "max_processes": 64,
+        "file_mb": 32,
+        "workspace_mb": 128,
+        "tmpfs_mb": 128,
+        "max_message_bytes": 33554432,
+        "max_output_bytes": 67108864,
+        "max_requests": 4096,
+        "max_agent_steps": 200
+      },
+      "embedding_source": "/mnt/nfs_shared/milu/rollout_environment/runtime/all-MiniLM-L6-v2"
+    },
+    "release_root": "/mnt/nfs_shared/datasets/rl-all-version1/current",
+    "agent_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    },
+    "search": {
+      "provider": "serpapi",
+      "endpoint": "https://serpapi.com/search.json",
+      "api_key_env": "SERPAPI_API_KEY"
+    }
+  },
+  "tau_bench": {
+    "runtime": {
+      "backend": "bwrap",
+      "python": "/mnt/nfs_shared/milu/rollout_environment/.venv-tau-v2/bin/python",
+      "bwrap": "/usr/bin/bwrap",
+      "verifier_source": "/mnt/nfs_shared/milu/rlvr_verifier/rlvr_verifier",
+      "tau_source": "/mnt/nfs_shared/milu/rollout_environment/vendor/tau2-bench",
+      "node_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/node",
+      "system_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/system",
+      "artifact_root": "/mnt/nfs_shared/datasets/scaffold/tau_bench_environment_20261103/runs",
+      "limits": {
+        "max_concurrency": 4,
+        "queue_seconds": 30,
+        "startup_seconds": 120,
+        "request_seconds": 120,
+        "model_seconds": 120,
+        "episode_seconds": 900,
+        "memory_mb": 3072,
+        "address_space_mb": 65536,
+        "cpu_seconds": 600,
+        "max_processes": 64,
+        "file_mb": 32,
+        "workspace_mb": 128,
+        "tmpfs_mb": 128,
+        "max_message_bytes": 33554432,
+        "max_output_bytes": 67108864,
+        "max_requests": 4096,
+        "max_agent_steps": 200
+      },
+      "tau_v2_source": "/mnt/nfs_shared/milu/rollout_environment/vendor/tau2-bench-v2.0.0",
+      "tau_custom_registry": "/mnt/nfs_shared/datasets/scaffold/tau_banking_custom_runtime_20261125/registry.json",
+      "tau_custom_registry_sha256": "ab9531e6167f5beb770bf0d1b8568322c9e4738b5997ace4fcab719aee10eae5"
+    },
+    "agent_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    },
+    "user_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    },
+    "evaluator_model": {
+      "base_url": "http://10.10.20.155:8000/v1",
+      "model": "Qwen3.8-27B",
+      "max_tokens": 4096
+    },
+    "release_root": "/mnt/nfs_shared/datasets/rl-all-version1/current"
+  }
+}

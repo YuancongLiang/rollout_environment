@@ -1,0 +1,20 @@
+{
+  "platform": "Ubuntu noble x86_64",
+  "packages": {
+    "socat": {
+      "version": "1.8.0.0-4ubuntu0.1",
+      "file": "socat_1.8.0.0-4ubuntu0.1_amd64.deb",
+      "sha256": "46e854289b6b1c97e28be5d9293bea61e8633d00d6a65d9513f019c7232696fe"
+    },
+    "ripgrep": {
+      "version": "14.1.0-1",
+      "file": "ripgrep_14.1.0-1_amd64.deb",
+      "sha256": "c5ae63c7bee915b1cfc9f0bd07c55b4ce7f2bcd1133cba4da56719aac26101a4"
+    },
+    "libwrap0": {
+      "version": "7.6.q-33",
+      "file": "libwrap0_7.6.q-33_amd64.deb",
+      "sha256": "36118b862539868408ee056411d6e470068d14c46e5296b29bfb744770f5d2ce"
+    }
+  }
+}

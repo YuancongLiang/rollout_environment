@@ -1,0 +1,64 @@
+{
+  "run_version": "tau-live-18000-20261104-v1",
+  "tool_parser": "qwen25",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "tau_bench": {
+    "runtime": {
+      "backend": "bwrap",
+      "python": "/mnt/nfs_shared/milu/rollout_environment/.venv-tau-v2/bin/python",
+      "bwrap": "/usr/bin/bwrap",
+      "verifier_source": "/mnt/nfs_shared/milu/rlvr_verifier/rlvr_verifier",
+      "tau_source": "/mnt/nfs_shared/milu/rollout_environment/vendor/tau2-bench",
+      "node_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/node",
+      "system_root": "/mnt/nfs_shared/milu/rollout_environment/runtime/system",
+      "artifact_root": "/mnt/nfs_shared/datasets/scaffold/tau_bench_live_18000_20261104/runs",
+      "limits": {
+        "max_concurrency": 2,
+        "queue_seconds": 30,
+        "startup_seconds": 120,
+        "request_seconds": 120,
+        "model_seconds": 120,
+        "episode_seconds": 900,
+        "memory_mb": 3072,
+        "address_space_mb": 65536,
+        "cpu_seconds": 600,
+        "max_processes": 64,
+        "file_mb": 32,
+        "workspace_mb": 128,
+        "tmpfs_mb": 128,
+        "max_message_bytes": 33554432,
+        "max_output_bytes": 67108864,
+        "max_requests": 4096,
+        "max_agent_steps": 200
+      },
+      "tau_v2_source": "/mnt/nfs_shared/milu/rollout_environment/vendor/tau2-bench-v2.0.0"
+    },
+    "agent_model": {
+      "base_url": "http://127.0.0.1:18000/v1",
+      "model": "/data/DeepSeek-V4.1-Flash-1017",
+      "max_tokens": 4096,
+      "temperature": 0.0,
+      "timeout_seconds": 120,
+      "enable_thinking": false
+    },
+    "user_model": {
+      "base_url": "http://127.0.0.1:18000/v1",
+      "model": "/data/DeepSeek-V4.1-Flash-1017",
+      "max_tokens": 4096,
+      "temperature": 0.0,
+      "timeout_seconds": 120,
+      "enable_thinking": false
+    },
+    "evaluator_model": {
+      "base_url": "http://127.0.0.1:18000/v1",
+      "model": "/data/DeepSeek-V4.1-Flash-1017",
+      "max_tokens": 4096,
+      "temperature": 0.0,
+      "timeout_seconds": 120,
+      "enable_thinking": false
+    },
+    "release_root": "/mnt/nfs_shared/datasets/rl-all-version1/current"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "openenv": {
+    "repository": "https://github.com/openenv/OpenEnv",
+    "commit": "3659dc73eb8114724209e642eee749cd94348ce3",
+    "files": {
+      "src/openenv/harbor/models.py": "ee24e37711c3b42b8b706dedb3a868bba5f44f5467c8118779356ddf26f2af69",
+      "src/openenv/harbor/environment.py": "9afc4f0d52bef6a3cde704531fb8ce7d8554cf39841d45302efab64fb56bfefe",
+      "src/openenv/core/mcp_client.py": "27e257eeada2e7d568989392801773125c390c7f92748ca9b10e7c7bab42ece6",
+      "src/openenv/core/harness/capture/upstream.py": "232b49bfd82b452e99f96969a94b14ae9eb5350cf9890dbf73f658fd20ff8b3f"
+    }
+  },
+  "harbor": {
+    "version": "0.25.0"
+  },
+  "worker_transport": "OpenEnv HTTP MCP /mcp; explicit per-rollout sessions; aiohttp",
+  "verification": "CPU simulated MCP server and real Slime Sample; real sandbox/model run not performed"
+}

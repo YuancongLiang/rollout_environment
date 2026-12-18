@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_commit",
+    "id",
+    "user_scenario",
+    "initial_state",
+    "user_tools",
+    "retrieval_config",
+    "seed"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tau3_banking_task_v1"
+    },
+    "source_commit": {
+      "const": "fc0055dc4e0a316c3f83133267fbd6faaa770992"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^task_[0-9]{3}$"
+    },
+    "user_scenario": {
+      "type": "object"
+    },
+    "initial_state": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "user_tools": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrieval_config": {
+      "enum": [
+        "bm25",
+        "bm25_grep",
+        "grep_only",
+        "terminal_use"
+      ]
+    },
+    "seed": {
+      "type": "integer"
+    }
+  }
+}

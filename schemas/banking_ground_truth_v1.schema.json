@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_commit",
+    "task_hash",
+    "task"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tau3_banking_ground_truth_v1"
+    },
+    "source_commit": {
+      "const": "fc0055dc4e0a316c3f83133267fbd6faaa770992"
+    },
+    "task_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "user_scenario",
+        "evaluation_criteria"
+      ]
+    }
+  }
+}

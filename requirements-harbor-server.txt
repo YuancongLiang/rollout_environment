@@ -1,0 +1,3 @@
+# Install in a separate Python >=3.12 server environment, not the Slime worker.
+openenv[harbor] @ https://github.com/openenv/OpenEnv/archive/3659dc73eb8114724209e642eee749cd94348ce3.tar.gz
+harbor==0.25.0

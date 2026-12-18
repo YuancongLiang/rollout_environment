@@ -1,0 +1,27 @@
+{
+  "serpapi": {
+    "provider": "serpapi",
+    "endpoint": "https://serpapi.com/search.json",
+    "api_key_env": "SERPAPI_API_KEY"
+  },
+  "existing_service": {
+    "provider": "json_http",
+    "endpoint": "https://search.example.com/v1/search",
+    "api_key_env": "EXISTING_SEARCH_API_KEY",
+    "auth_mode": "bearer",
+    "method": "POST",
+    "request_fields": {
+      "keywords": "query",
+      "region": "region",
+      "max_results": "limit"
+    },
+    "results_path": "data.results",
+    "result_fields": {
+      "title": "title",
+      "link": "url",
+      "snippet": "snippet"
+    },
+    "version": "service-v1",
+    "allow_private_endpoint": false
+  }
+}

@@ -1,0 +1,12 @@
+# Named user-namespace allowance for the root-owned rollout launcher only.
+# This is not a filesystem sandbox: bwrap and official srt enforce isolation.
+# Root owns the executable and its parent. Only the dedicated launcher account
+# has an additional execute ACL. No setuid/file capabilities.
+# Children inherit the named profile, including official /usr/bin/bwrap in srt.
+# Do not attach this profile to the general /usr/bin/bwrap or a writable script.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile milu-rollout-bwrap /usr/local/libexec/milu-rollout/bwrap flags=(unconfined) {
+  userns,
+}

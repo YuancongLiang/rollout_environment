@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "milu-rollout-environment"
+version = "0.4.1"
+description = "Isolated BFCL and unified tau-bench v2 episodes for slime"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+http = ["aiohttp>=3.9,<4"]
+harbor = ["aiohttp>=3.9,<4"]
+test = ["pytest>=8", "jsonschema>=4"]
+
+[project.scripts]
+rollout-environment = "rollout_environment.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rollout_environment*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+rollout_environment = ["assets.lock.json", "agentic-assets.lock.json", "agentic-dependencies.lock.json", "tau-v2-assets.lock.json", "tau-v2-dependencies.lock.json", "harbor-dependencies.lock.json"]

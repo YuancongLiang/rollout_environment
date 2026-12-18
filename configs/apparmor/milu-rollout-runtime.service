@@ -1,0 +1,16 @@
+[Unit]
+Description=Private read-only source aliases for Banking rollout workers
+Requires=apparmor.service
+After=apparmor.service remote-fs.target
+RequiresMountsFor=/mnt/nfs_shared/milu/rollout_environment /mnt/nfs_shared/milu/rlvr_verifier
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /usr/local/libexec/milu-rollout/prepare_banking_mounts.py --project /mnt/nfs_shared/milu/rollout_environment --verifier /mnt/nfs_shared/milu/rlvr_verifier/rlvr_verifier
+ExecStop=/usr/bin/python3 /usr/local/libexec/milu-rollout/prepare_banking_mounts.py --project /mnt/nfs_shared/milu/rollout_environment --verifier /mnt/nfs_shared/milu/rlvr_verifier/rlvr_verifier --unmount
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

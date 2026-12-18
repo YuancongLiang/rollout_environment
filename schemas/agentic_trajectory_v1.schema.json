@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BFCL Agentic trusted trajectory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_commit",
+    "protocol_version",
+    "kind",
+    "category",
+    "task_hash",
+    "source_id",
+    "bootstrap",
+    "model_identity",
+    "baseline_fingerprint",
+    "search_identity",
+    "turns",
+    "messages",
+    "final_response",
+    "completed",
+    "termination_reason"
+  ],
+  "properties": {
+    "query_sampling_seed": {
+      "type": "integer"
+    },
+    "source_commit": {
+      "type": "string"
+    },
+    "task_hash": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "termination_reason": {
+      "type": "string"
+    },
+    "episode_id": {
+      "type": "string"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "bfcl_v4_agentic_trajectory_v1"
+    },
+    "protocol_version": {
+      "const": "2"
+    },
+    "kind": {
+      "const": "answer"
+    },
+    "category": {
+      "enum": [
+        "memory_kv",
+        "memory_vector",
+        "memory_rec_sum",
+        "web_search_base",
+        "web_search_no_snippet"
+      ]
+    },
+    "bootstrap": {
+      "type": "boolean"
+    },
+    "completed": {
+      "type": "boolean"
+    },
+    "model_identity": {
+      "type": "object",
+      "required": [
+        "run_version"
+      ]
+    },
+    "baseline_fingerprint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "search_identity": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "final_response": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "snapshot": {
+      "type": "object"
+    },
+    "messages": {
+      "type": "array"
+    },
+    "runtime_config": {
+      "type": "object"
+    },
+    "external_calls": {
+      "type": "array"
+    },
+    "attestation": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "turn_index",
+          "steps"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "turn_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steps": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "response",
+                "parsing",
+                "tool_results"
+              ],
+              "properties": {
+                "response": {
+                  "type": [
+                    "string",
+                    "object"
+                  ]
+                },
+                "parsing": {
+                  "type": "object"
+                },
+                "tool_results": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

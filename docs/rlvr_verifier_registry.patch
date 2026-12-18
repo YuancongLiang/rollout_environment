@@ -1,0 +1,36 @@
+--- a/rlvr_verifier/core.py
++++ b/rlvr_verifier/core.py
+@@ -85,7 +85,8 @@
+                  instruction_reward_mode: str = 'fraction',
+                  disagreement_fallback: QwenFallbackJudge | None = None,
+                  rubric_judge: RubricModelJudge | None = None,
+-                 bfcl_runtime: BFCLRuntime | None = None):
++                 bfcl_runtime: BFCLRuntime | None = None,
++                 interactive_verifiers: dict[str, Any] | None = None):
+         self.judges = judges or JudgeRouter()
+         self.disagreement_fallback = disagreement_fallback
+         self.fallback_on_parse_error = bool(fallback_on_parse_error)
+@@ -96,6 +97,11 @@
+         self.instruction_verifier = InstructionVerifier(reward_mode=instruction_reward_mode)
+         self.rubric_judge = rubric_judge
+         self.bfcl_verifier = BFCLVerifier(bfcl_runtime)
++        self.interactive_verifiers = dict(interactive_verifiers or {})
++        reserved = TEXT_VERIFIERS | CODE_VERIFIERS | INSTRUCTION_VERIFIERS | {BFCL_ID, RUBRIC_ID}
++        if any(not isinstance(k, str) or k != k.casefold() or k in reserved
++               for k in self.interactive_verifiers):
++            raise ValueError('interactive_verifier_id_conflicts_with_existing_route')
+ 
+     def _finalize(self, result, question, response, ground_truth, metadata, context):
+         trace = result.details.get('math_verify')
+@@ -128,6 +134,11 @@
+                    'ground_truth_raw': raw_ground_truth}
+         if not isinstance(spec.get('id'), str) or not spec['id'].strip():
+             return VerificationResult(False, 0.0, 'error', 'metadata', 'invalid_verifier_id')
++        if verifier_id.casefold() in self.interactive_verifiers:
++            result = self.interactive_verifiers[verifier_id.casefold()].verify(
++                response, ground_truth, spec, prompt=prompt, metadata=metadata,
++                answer_format=answer_format)
++            return self._finalize(result, question, response, ground_truth, metadata, context)
+         if verifier_id.casefold() == BFCL_ID:
+             result = self.bfcl_verifier.verify(response, ground_truth, spec, prompt=prompt,
+                                               metadata=metadata, answer_format=answer_format)

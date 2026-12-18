@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "complete",
+    "identity",
+    "snapshot",
+    "checkpoints",
+    "elapsed_seconds",
+    "bootstrap_reward_policy",
+    "cache_key",
+    "snapshot_sha256",
+    "attestation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "bfcl_memory_baseline_v1"
+    },
+    "complete": {
+      "const": true
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "source_commit",
+        "runtime_dependencies_sha256",
+        "backend",
+        "scenario",
+        "chain_sha256",
+        "model",
+        "embedding",
+        "prompt_protocol"
+      ]
+    },
+    "snapshot": {
+      "type": "object"
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 1
+    },
+    "elapsed_seconds": {
+      "type": "number"
+    },
+    "bootstrap_reward_policy": {
+      "const": "no_query_reward"
+    },
+    "cache_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "attestation": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
